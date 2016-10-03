@@ -1,6 +1,7 @@
 use chain::BlockHeader;
 use ser::{Serializable, Stream, Deserializable, Reader, Error as ReaderError};
 
+#[derive(Debug, PartialEq)]
 pub struct Headers {
 	headers: Vec<BlockHeader>,
 }
