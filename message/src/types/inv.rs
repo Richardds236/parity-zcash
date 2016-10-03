@@ -1,5 +1,5 @@
-use common::InventoryVector;
 use ser::{Serializable, Stream, Deserializable, Reader, Error as ReaderError};
+use common::InventoryVector;
 
 #[derive(Debug, PartialEq)]
 pub struct Inv {
