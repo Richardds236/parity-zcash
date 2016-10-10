@@ -1,4 +1,5 @@
 use ser::{Serializable, Stream, Deserializable, Reader, Error as ReaderError};
+use serialization::PayloadType;
 
 #[derive(Debug, PartialEq)]
 pub struct Ping {
@@ -18,5 +19,15 @@ impl Deserializable for Ping {
 		};
 
 		Ok(ping)
+	}
+}
+
+impl PayloadType for Ping {
+	fn version() -> u32 {
+		0
+	}
+
+	fn command() -> &'static str {
+		"ping"
 	}
 }
