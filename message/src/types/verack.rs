@@ -1,18 +1,8 @@
-use ser::{Serializable, Stream, Deserializable, Reader, Error as ReaderError};
-use serialization::PayloadType;
+use ser::{Stream, Reader};
+use {PayloadType, MessageResult};
 
 #[derive(Debug, PartialEq)]
 pub struct Verack;
-
-impl Serializable for Verack {
-	fn serialize(&self, _stream: &mut Stream) {}
-}
-
-impl Deserializable for Verack {
-	fn deserialize(_reader: &mut Reader) -> Result<Self, ReaderError> where Self: Sized {
-		Ok(Verack)
-	}
-}
 
 impl PayloadType for Verack {
 	fn version() -> u32 {
@@ -21,5 +11,13 @@ impl PayloadType for Verack {
 
 	fn command() -> &'static str {
 		"verack"
+	}
+
+	fn deserialize_payload(_reader: &mut Reader, _version: u32) -> MessageResult<Self> where Self: Sized {
+		Ok(Verack)
+	}
+
+	fn serialize_payload(&self, _stream: &mut Stream, _version: u32) -> MessageResult<()> {
+		Ok(())
 	}
 }
